@@ -88,6 +88,7 @@ export const updateSermon = async (req: Request, res: Response) => {
             return;
         }
 
+        // Validating the CRUD inputs      
         const problem = validateSermon(req.body);
         if (problem) {
             res.status(400).json({ message: problem });

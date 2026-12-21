@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "7197f989-bf67-41e1-af60-dfd1123c6e89",
+    "name": "SermonsApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56226326"
+  },
+  "item": [
+    {
+      "name": "getAllSermons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/sermons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons"
+          ]
+        },
+        "description": "// Get every sermon from newest date first"
+      },
+      "response": []
+    },
+    {
+      "name": "getSermonsById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/sermons?sermonId=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons"
+          ],
+          "query": [
+            {
+              "key": "sermonId",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "// Get one sermon by its id"
+      },
+      "response": []
+    },
+    {
+      "name": "searchSermons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/sermons/search/hebrew",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons",
+            "search",
+            "hebrew"
+          ]
+        },
+        "description": "// Search title, speaker, or scripture for a partial match"
+      },
+      "response": []
+    },
+    {
+      "name": "createSermons",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Grace Abounds\",\r\n    \"speaker\": \"Pastor Bowman\",\r\n    \"scripture\": \"Romans 5:20\",\r\n    \"datePublished\": \"2026-12-14\",\r\n    \"durationMinutes\": 42,\r\n    \"videoUrl\": \"https://youtube.com/watch?v=sample4\",\r\n    \"description\": \"Where sin increased, grace increased all the more.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/sermons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons"
+          ]
+        },
+        "description": "// Add a new sermon, id is left out because MySQL AI (Auto-Increments)"
+      },
+      "response": []
+    },
+    {
+      "name": "updateSermons",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"sermonId\": 4,\r\n    \"title\": \"Grace Abounds (Part 2)\",\r\n    \"speaker\": \"Pastor Bowman\",\r\n    \"scripture\": \"Romans 5:20\",\r\n    \"datePublished\": \"2026-12-14\",\r\n    \"durationMinutes\": 44,\r\n    \"videoUrl\": \"https://youtube.com/watch?v=sample4\",\r\n    \"description\": \"Where sin increased, grace increased all the more.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/sermons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons"
+          ]
+        },
+        "description": "// Change every field of existing sermons."
+      },
+      "response": []
+    },
+    {
+      "name": "deleteSermons",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/sermons/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "sermons",
+            "5"
+          ]
+        },
+        "description": "// Remove one sermon by its id"
+      },
+      "response": []
+    }
+  ]
+}

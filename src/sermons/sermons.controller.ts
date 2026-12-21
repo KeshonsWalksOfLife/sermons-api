@@ -1,16 +1,10 @@
-import { Request, Response } from 'express';
+import { Request, RequestHandler, Response } from 'express';
 import * as SermonDao from './sermons.dao';
 
-// GET /sermons or GET /sermons?sermonsId=?
-export const readSermons = async (req: Request, res: Response) => {
+// GET /sermons
+export const readSermons: RequestHandler = async (req: Request, res: Response) => {
     try {
-        const sermonId = parseInt(req.query.sermonId as string);
-
-        // If no Id (NaN) > all sermons, or listing one number 
-        const sermons = Number.isNaN(sermonId)
-            ? await SermonDao.readSermons()
-            : await SermonDao.readSermonById(sermonId);
-
+        const sermons = await SermonDao.readSermons();
         res.status(200).json(sermons);
     }
     catch (error) {
@@ -18,6 +12,29 @@ export const readSermons = async (req: Request, res: Response) => {
         res.status(500).json({
             message: 'Error getting sermons'
         });
+    }
+};
+
+// GET /sermons/:sermonId for one sermon
+export const readSermonById: RequestHandler = async (req: Request, res: Response) => {
+    try {
+        const sermonId = parseInt(req.params.sermonId as string);
+
+        if (Number.isNaN(sermonId)) {
+            res.status(400).json({ message: 'sermonId must be a number' });
+            return;
+        }
+
+        const sermons = await SermonDao.readSermonById(sermonId);
+        if (sermons.length === 0) {
+            res.status(404).json({ message: 'Sermon is not found' });
+            return;
+        }
+
+        res.status(200).json(sermons[0]);
+    } catch (error) {
+        console.error('[sermons.controller][readSermonById][Error] ', error);
+        res.status(500).json({ message: 'Error getting sermon by Id' })
     }
 };
 
@@ -62,17 +79,29 @@ export const createSermon = async (req: Request, res: Response) => {
     }
 };
 
-// PUT /sermons (sermonId goes in the body)
+// PUT /sermons/:sermonId (sermonId goes in the body)
 export const updateSermon = async (req: Request, res: Response) => {
     try {
-        const problem = validateSermon(req.body);
-
-        if (problem || !req.body.sermonId) {
-            res.status(400).json({ message: problem ?? 'sermonId is required' });
+        const sermonId = parseInt(req.params.sermonId as string);
+        if (Number.isNaN(sermonId)) {
+            res.status(400).json({ message: 'sermonId must be a number' });
             return;
         }
 
-        const result = await SermonDao.updateSermon(req.body);
+        const problem = validateSermon(req.body);
+        if (problem) {
+            res.status(400).json({ message: problem });
+            return;
+        }
+        // DAO gets a completed sermon
+        const sermon = { ...req.body, sermonId };
+        const result = await SermonDao.updateSermon(sermon);
+
+        if (result.affectedRows === 0) {
+            res.status(404).json({ message: "Sermon is not found" });
+            return;
+        }
+
         res.status(200).json(result);
     } catch (error) {
         console.error('[sermons.controller][updateSermon][Error]', error);
